@@ -4,11 +4,11 @@ Use the API when another plugin needs to read or change a player's newbie protec
 
 ## Adding the jar
 
-aNewbie is not open source, so there is no public repository to pull the API from. The API classes are
+osNewbie is not open source, so there is no public repository to pull the API from. The API classes are
 shipped inside the plugin jar itself, so you point your build at the jar you already downloaded.
 
-1. Download the aNewbie jar.
-2. Put it somewhere in your project, for example `libs/aNewbie-1.9.3.jar`.
+1. Download the osNewbie jar.
+2. Put it somewhere in your project, for example `libs/osNewbie-1.9.3.jar`.
 3. Reference that path from your build file.
 
 ### Maven
@@ -16,50 +16,50 @@ shipped inside the plugin jar itself, so you point your build at the jar you alr
 Install the jar into your local repository once:
 
 ```bash
-mvn install:install-file -Dfile=libs/aNewbie-1.9.3.jar -DgroupId=dev.mustiffy -DartifactId=aNewbie -Dversion=1.9.3 -Dpackaging=jar
+mvn install:install-file -Dfile=libs/osNewbie-1.9.3.jar -DgroupId=dev.originstudios -DartifactId=osNewbie -Dversion=1.9.3 -Dpackaging=jar
 ```
 
 Then declare it like any other dependency:
 
 ```xml
 <dependency>
-    <groupId>dev.mustiffy</groupId>
-    <artifactId>aNewbie</artifactId>
+    <groupId>dev.originstudios</groupId>
+    <artifactId>osNewbie</artifactId>
     <version>1.9.3</version>
     <scope>provided</scope>
 </dependency>
 ```
 
-Repeat the install step whenever you move to a new aNewbie version.
+Repeat the install step whenever you move to a new osNewbie version.
 
 ### Gradle
 
 ```groovy
 dependencies {
-    compileOnly files("libs/aNewbie-1.9.3.jar")
+    compileOnly files("libs/osNewbie-1.9.3.jar")
 }
 ```
 
-`provided` and `compileOnly` both keep aNewbie out of your own jar, which is what you want: the plugin
+`provided` and `compileOnly` both keep osNewbie out of your own jar, which is what you want: the plugin
 is already on the server at runtime.
 
 ## Plugin descriptor
 
-Declare aNewbie in your `plugin.yml` so your plugin loads after it:
+Declare osNewbie in your `plugin.yml` so your plugin loads after it:
 
 ```yaml
 depend:
-  - aNewbie
+  - osNewbie
 ```
 
-Use `softdepend` instead if your plugin should still load when aNewbie is missing. In that case check
+Use `softdepend` instead if your plugin should still load when osNewbie is missing. In that case check
 that the plugin is enabled before you touch the API, as shown below.
 
 ## Accessing the manager
 
 ```java
-import dev.mustiffy.aNewbie.API.INewbieManager;
-import dev.mustiffy.aNewbie.API.NewbieAPI;
+import dev.originstudios.osNewbie.API.INewbieManager;
+import dev.originstudios.osNewbie.API.NewbieAPI;
 import org.bukkit.entity.Player;
 
 INewbieManager manager = NewbieAPI.getProvider();
@@ -69,20 +69,20 @@ if (manager.isNewbie(player)) {
 }
 ```
 
-`getProvider()` never returns `null`. Until aNewbie has enabled, and again after it has disabled, it
+`getProvider()` never returns `null`. Until osNewbie has enabled, and again after it has disabled, it
 throws `IllegalStateException` instead, so a null check will not protect you. Fetch the manager when
-you need it rather than caching it in a field, and if your plugin can run while aNewbie is absent,
+you need it rather than caching it in a field, and if your plugin can run while osNewbie is absent,
 check the plugin first:
 
 ```java
-if (!Bukkit.getPluginManager().isPluginEnabled("aNewbie")) {
+if (!Bukkit.getPluginManager().isPluginEnabled("osNewbie")) {
     return;
 }
 INewbieManager manager = NewbieAPI.getProvider();
 ```
 
 With `depend` in your `plugin.yml` this cannot happen during normal operation, since your plugin only
-loads after aNewbie is enabled.
+loads after osNewbie is enabled.
 
 ## Protection state
 
@@ -179,7 +179,7 @@ Treat those methods as questions about players the server has seen this session.
 
 ## Events
 
-All events live in `dev.mustiffy.aNewbie.API.Events`.
+All events live in `dev.originstudios.osNewbie.API.Events`.
 
 | Event | Fired when | Getters besides `getPlayer()` |
 | --- | --- | --- |

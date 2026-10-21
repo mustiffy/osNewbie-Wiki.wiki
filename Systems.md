@@ -1,6 +1,6 @@
 # Systems
 
-Optional features live in their own files under `plugins/aNewbie/Systems/`. Each one is switched on
+Optional features live in their own files under `plugins/osNewbie/Systems/`. Each one is switched on
 from `config.yml` and configured in its own file.
 
 ```yaml
@@ -39,7 +39,7 @@ blockCommandSystemSettings:
     - "/spawn"
     - "/tpa"
 
-  bypassPermission: "anewbie.blockcommand.bypass"
+  bypassPermission: "osnewbie.blockcommand.bypass"
   matchAliases: true
   usePacketInterception: true
 
@@ -78,7 +78,7 @@ With this enabled, one entry covers every way the server exposes that command:
 | `/tpask`, `/call` | Yes, when the server registered them as aliases of the same command. |
 
 Aliases are read from the server command map, so they always reflect what is actually registered.
-Because other plugins register their commands after aNewbie starts, the alias list is rebuilt shortly
+Because other plugins register their commands after osNewbie starts, the alias list is rebuilt shortly
 after the server finishes loading, and again on every reload.
 
 Commands whose real name begins with a slash, such as WorldEdit's `//wand`, keep working: only one
@@ -89,13 +89,13 @@ Turning `matchAliases` off compares only the exact names in the list.
 ### Bypass permission
 
 ```yaml
-bypassPermission: "anewbie.blockcommand.bypass"
+bypassPermission: "osnewbie.blockcommand.bypass"
 ```
 
 Players holding this permission are never affected by the system. Set it to `""` to disable the bypass
 entirely. Operators hold every permission, so they bypass by default unless you clear this value.
 
-The permission is resolved when the player joins and when `/anewbie reload` runs, not on every command.
+The permission is resolved when the player joins and when `/osnewbie reload` runs, not on every command.
 If you grant the permission to somebody already online, have them rejoin or run a reload.
 
 ### Packet interception
@@ -141,7 +141,7 @@ spyNewbieCommandsSystemSettings:
 `notShowInCmdSpy` hides sensitive commands from the spy output. Auth commands belong here so passwords
 never appear in staff chat.
 
-Toggle spy with `/anewbie spy`, which needs `anewbie.command.spy`. The setting is stored per player and
+Toggle spy with `/osnewbie spy`, which needs `osnewbie.command.spy`. The setting is stored per player and
 restored on join.
 
 Spy output is rate limited per player, so a spammed command cannot flood staff chat.
@@ -166,7 +166,7 @@ groupDurationSystemSettings:
   groupList:
     default:
       groupDuration: "5m"
-      groupPermission: "anewbie.default"
+      groupPermission: "osnewbie.default"
 
 groupDurationSystemMessages:
   groupEnabled: "{prefix}&#A7FF4E{groupName} &folarak, &#A7FF4E{remainingTime} &fek koruma aldınız."
@@ -179,10 +179,10 @@ permission they hold adds its duration on top. Add one block per rank:
 groupList:
   vip:
     groupDuration: "15m"
-    groupPermission: "anewbie.vip"
+    groupPermission: "osnewbie.vip"
   mvp:
     groupDuration: "30m"
-    groupPermission: "anewbie.mvp"
+    groupPermission: "osnewbie.mvp"
 ```
 
 Order matters, since the first matching group wins. Put the highest rank first if a player can hold

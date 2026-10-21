@@ -58,7 +58,7 @@ generalSettings:
     usePacketInterception: true
 ```
 
-`usePacketInterception` keeps other plugins from overwriting the aNewbie action bar while protection is
+`usePacketInterception` keeps other plugins from overwriting the osNewbie action bar while protection is
 active.
 
 ### Boss bar settings
@@ -201,7 +201,7 @@ Each file has four top-level keys:
 | Key | Contains |
 | --- | --- |
 | `Prefix` | The value inserted wherever a message uses `{prefix}` |
-| `PlaceholderAPI` | Text returned by the aNewbie placeholders |
+| `PlaceholderAPI` | Text returned by the osNewbie placeholders |
 | `Messages` | Every message the plugin sends |
 | `timeFormat` | Words used when a duration is written out |
 
@@ -266,6 +266,6 @@ Messages accept both legacy `&` codes and `&#RRGGBB` hex colors.
 
 ## Reloading
 
-`/anewbie reload` re-reads `config.yml`, the language files, `sounds.yml`, the database settings, and
+`/osnewbie reload` re-reads `config.yml`, the language files, `sounds.yml`, the database settings, and
 every system file. Command names and aliases come from `commands.yml` at registration time, so those
 need a server restart.

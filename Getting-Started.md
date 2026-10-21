@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Java 21+ | Yes | The plugin is built for Java 21. |
 | Paper, Spigot, or Folia | Yes | Use the server type you already run. |
-| PlaceholderAPI | No | Needed only for aNewbie placeholders. |
+| PlaceholderAPI | No | Needed only for osNewbie placeholders. |
 | WorldGuard | No | Needed only for region restrictions. |
 | Vault | No | Needed only when group durations use Vault groups. |
 
@@ -15,13 +15,13 @@
 1. Download the release jar.
 2. Put the jar in the server `plugins` folder.
 3. Restart the server.
-4. Edit the generated files under `plugins/aNewbie`.
-5. Restart again, or run `/anewbie reload`, after configuration changes.
+4. Edit the generated files under `plugins/osNewbie`.
+5. Restart again, or run `/osnewbie reload`, after configuration changes.
 
 ## Generated files
 
 ```text
-plugins/aNewbie/
+plugins/osNewbie/
 ├── config.yml
 ├── commands.yml
 ├── database.yml
@@ -52,7 +52,7 @@ See [Configuration Reference](Configuration-Reference) for what each file contro
 ## First boot checklist
 
 - Check that the server runs Java 21 or newer.
-- Check that `plugins/aNewbie/config.yml` was generated.
+- Check that `plugins/osNewbie/config.yml` was generated.
 - Choose a storage backend in `database.yml`.
 - Set `generalSettings.protectionType` to `TIME_BASED` or `BLOCK_BASED`.
 - Turn on the systems you want under `Systems` in `config.yml`. They are all off by default.
@@ -80,14 +80,14 @@ On startup the plugin compares your file against the one bundled in the jar:
 - Keys that exist in the bundled file but not in yours are added in place, with their comments.
 - Your own values and comments are never overwritten.
 - When the bundled version number is higher than yours, your old file is first copied to
-  `plugins/aNewbie/oldFiles/` before the merge, and the version key is updated afterwards.
+  `plugins/osNewbie/oldFiles/` before the merge, and the version key is updated afterwards.
 
 This means you can usually drop in a new jar without rebuilding your configuration by hand.
 
 ## Updating
 
 1. Stop the server.
-2. Back up `plugins/aNewbie`.
+2. Back up `plugins/osNewbie`.
 3. Replace the old jar with the new jar.
 4. Start the server and review console output.
 5. Check the merged config for new keys, and `oldFiles/` if you want to compare against the previous version.

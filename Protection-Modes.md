@@ -1,6 +1,6 @@
 # Protection Modes
 
-aNewbie has two protection modes. The selected mode decides what ends protection.
+osNewbie has two protection modes. The selected mode decides what ends protection.
 
 ```yaml
 generalSettings:
@@ -27,7 +27,7 @@ generalSettings:
 New players receive `protectionDuration` on first join. The give command uses a duration in this mode:
 
 ```text
-/anewbie give <playerName> <duration>
+/osnewbie give <playerName> <duration>
 ```
 
 If no duration is given, the command uses `defaultProtectionDuration` and adds any matching group
@@ -43,7 +43,7 @@ time expires, when the player disables it, or when an admin or another plugin re
 Active players are saved asynchronously every `activeProtectionSaveInterval`, so a crash costs at most
 one interval of progress.
 
-Use `/anewbie extend <playerName> <duration>` to add more time to a player who already has active
+Use `/osnewbie extend <playerName> <duration>` to add more time to a player who already has active
 time-based protection.
 
 In this mode, block break limits and block progress tracking are bypassed.
@@ -92,12 +92,12 @@ enable switch for block mode; setting `protectionType: BLOCK_BASED` is what acti
 The give command does not need a duration in this mode:
 
 ```text
-/anewbie give <playerName>
+/osnewbie give <playerName>
 ```
 
 The command resets the player's block progress and gives protection based on the configured block limit.
 
-Use `/anewbie extend <playerName> <blocks>` to raise the required block count for a player who already
+Use `/osnewbie extend <playerName> <blocks>` to raise the required block count for a player who already
 has active block-based protection.
 
 ### Action bar and progress
@@ -155,7 +155,7 @@ generalSettings:
     bossBarStyle: SOLID
 ```
 
-With `usePacketInterception` enabled, aNewbie stops other plugins from overwriting its action bar
+With `usePacketInterception` enabled, osNewbie stops other plugins from overwriting its action bar
 reminder while protection is active.
 
 | Setting | Accepted values |
@@ -169,8 +169,8 @@ reminder while protection is active.
 | --- | --- |
 | AFK pause | Automatic, time-based only, resumes on activity. |
 | `pauseNewbieTimer` / `resumeNewbieTimer` (API) | Manual pause and resume of an active timer. |
-| `/anewbie disable` | The player ends their own protection. |
-| `/anewbie disableplayer <playerName>` | An admin ends another player's protection. |
+| `/osnewbie disable` | The player ends their own protection. |
+| `/osnewbie disableplayer <playerName>` | An admin ends another player's protection. |
 
 The self-disable command can require a confirmation countdown:
 

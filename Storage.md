@@ -1,6 +1,6 @@
 # Storage
 
-aNewbie can store player protection data in YAML, SQLite, or MySQL. Select the backend in
+osNewbie can store player protection data in YAML, SQLite, or MySQL. Select the backend in
 `database.yml`.
 
 ```yaml
@@ -39,7 +39,7 @@ Database:
   MySQL:
     host: "localhost"
     port: 3306
-    database: "aNewbie"
+    database: "osNewbie"
     username: "root"
     password: "root123"
     useSSL: false

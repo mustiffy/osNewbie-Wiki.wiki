@@ -3,17 +3,17 @@
 ## PlaceholderAPI
 
 PlaceholderAPI is optional. Install it if a scoreboard, tab list, chat plugin, or another plugin needs
-aNewbie values.
+osNewbie values.
 
 | Placeholder | Output |
 | --- | --- |
-| `%anewbie_remaining_protection_time%` | Remaining protection time, or the configured expired text. |
-| `%anewbie_protection_is_active%` | Configured active/inactive protection text. |
-| `%anewbie_protection_type%` | `TIME_BASED` or `BLOCK_BASED`. |
-| `%anewbie_blocks_broken%` | Blocks the player has broken. |
-| `%anewbie_blocks_needed%` | Total blocks required to end protection. |
-| `%anewbie_blocks_remaining%` | Blocks still needed to end protection. |
-| `%anewbie_block_progress%` | Block progress in `broken/needed` form. |
+| `%osnewbie_remaining_protection_time%` | Remaining protection time, or the configured expired text. |
+| `%osnewbie_protection_is_active%` | Configured active/inactive protection text. |
+| `%osnewbie_protection_type%` | `TIME_BASED` or `BLOCK_BASED`. |
+| `%osnewbie_blocks_broken%` | Blocks the player has broken. |
+| `%osnewbie_blocks_needed%` | Total blocks required to end protection. |
+| `%osnewbie_blocks_remaining%` | Blocks still needed to end protection. |
+| `%osnewbie_block_progress%` | Block progress in `broken/needed` form. |
 
 The text returned by the first two comes from `PlaceholderAPI.placeholderSettings` in the active
 language file, so you can localize it.
@@ -52,8 +52,8 @@ See [Systems](Systems#group-durations).
 
 ## Folia
 
-aNewbie supports Folia. Scheduling goes through a platform-aware scheduler, so region-based threading
+osNewbie supports Folia. Scheduling goes through a platform-aware scheduler, so region-based threading
 is handled internally.
 
-If your own plugin calls aNewbie, keep using Bukkit/Folia-safe scheduling on your side, especially from
+If your own plugin calls osNewbie, keep using Bukkit/Folia-safe scheduling on your side, especially from
 async code or region-specific code.

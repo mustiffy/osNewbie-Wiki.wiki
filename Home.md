@@ -1,6 +1,6 @@
-# aNewbie Wiki
+# osNewbie Wiki
 
-Documentation for [aNewbie](https://www.spigotmc.org/resources/120435/), a Minecraft plugin that protects new
+Documentation for [osNewbie](https://www.spigotmc.org/resources/120435/) by Origin Studios, a Minecraft plugin that protects new
 players for a limited time, or until they reach a block-based limit. While protection is active it can
 block PvP, mob damage, environmental damage, chat, item pickup, commands, worlds, and WorldGuard regions.
 
@@ -51,7 +51,7 @@ Documented plugin version: **1.9.3**
 
 ## Support
 
-When asking for help, include the aNewbie version, server software and version, Java version, storage
+When asking for help, include the osNewbie version, server software and version, Java version, storage
 type, the relevant config section, and the full console error if one was printed.
 
-Discord: https://discord.gg/pgYaVNbCTE
+Discord: https://discord.gg/tGxZXzTdzg

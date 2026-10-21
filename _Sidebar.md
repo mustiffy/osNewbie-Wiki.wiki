@@ -1,4 +1,4 @@
-# aNewbie
+# osNewbie
 
 - [Home](Home)
 - [Getting started](Getting-Started)

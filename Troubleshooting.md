@@ -32,7 +32,7 @@ Work through these in order:
 4. Is the command spelled the way the server registers it? `/tpa` and `/essentials:tpa` are the same
    command, and `matchAliases: true` covers both plus every alias.
 5. If the permission was granted or revoked while the player was online, have them rejoin or run
-   `/anewbie reload`. Bypass is cached per session.
+   `/osnewbie reload`. Bypass is cached per session.
 
 If the player is told the command is blocked and it still runs, another plugin is un-cancelling the
 event. Leave `usePacketInterception: true` so the command is dropped before any plugin can see it.
@@ -121,11 +121,11 @@ register at startup.
 
 ## Config changes did not apply
 
-`/anewbie reload` re-reads `config.yml`, language files, `sounds.yml`, database settings, and the system
+`/osnewbie reload` re-reads `config.yml`, language files, `sounds.yml`, database settings, and the system
 files. Command registration is the exception and needs a restart.
 
 If a new key is missing from your file entirely, check the console on startup: the updater reports what
-it merged, and your previous file is copied to `plugins/aNewbie/oldFiles/` when the version changes.
+it merged, and your previous file is copied to `plugins/osNewbie/oldFiles/` when the version changes.
 
 ## Storage does not connect
 
@@ -137,7 +137,7 @@ For MySQL:
 
 For SQLite and YAML:
 
-- Check that the server can write to the `plugins/aNewbie` folder.
+- Check that the server can write to the `plugins/osNewbie` folder.
 - Check that no external process locks the database or data file.
 
 ## Particles hurt performance
@@ -147,7 +147,7 @@ server is running slow, so lowering it makes the system back off sooner.
 
 ## What to include in a bug report
 
-- aNewbie version
+- osNewbie version
 - Server software and version
 - Java version
 - Storage type

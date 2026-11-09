@@ -49,6 +49,9 @@ and it follows the stack when two item entities merge.
 The point is to stop an invulnerable player from walking into a fight between others and taking the
 loot.
 
+> [!NOTE]
+> **UniverseSpigot & Paper Item Pickup Note (1.9.6+):** In osNewbie 1.9.6+, item ownership is tracked exclusively via Persistent Data Container (PDC) and `Item#setThrower(UUID)`. The engine-level `Item#setOwner(UUID)` call was removed, preventing modern Paper and UniverseSpigot servers from locking items to a single player. Furthermore, when `preventItemPickup: false` is configured, all drop and pickup event listeners immediately exit, keeping item behavior 100% vanilla.
+
 ### Explosions
 
 Explosion damage (`BLOCK_EXPLOSION` and `ENTITY_EXPLOSION`) is blocked whenever **either**

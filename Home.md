@@ -7,7 +7,7 @@ block PvP, mob damage, environmental damage, chat, item pickup, commands, worlds
 The plugin README is only a project overview. This wiki holds the full documentation: setup,
 configuration, API usage, and server-owner checks.
 
-Documented plugin version: **1.9.3**
+Documented plugin version: **1.9.6**
 
 ## Pages
 

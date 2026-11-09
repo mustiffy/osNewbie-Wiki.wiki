@@ -145,6 +145,19 @@ For SQLite and YAML:
 Raise `refreshRate` and lower `particleAmount` first. `maximumMSPT` already skips particles while the
 server is running slow, so lowering it makes the system back off sooner.
 
+## Players cannot pick up items dropped by others (Paper / UniverseSpigot)
+
+In older versions prior to 1.9.6, osNewbie called Bukkit's native `Item#setOwner(UUID)`. On Paper and UniverseSpigot 26+, this sets Mojang's native NBT `Owner` tag, permanently locking the item to the thrower even if `preventItemPickup` was set to `false`.
+
+Update to **osNewbie 1.9.6 or newer**. In 1.9.6+, the native `setOwner` lock has been completely removed in favor of PDC metadata, and setting `preventItemPickup: false` completely bypasses osNewbie item listeners.
+
+## Existing players received protection on first install (or did not receive it)
+
+osNewbie 1.9.6 introduced two configuration settings under `generalSettings` in `config.yml`:
+
+- `protectExistingPlayersOnFirstInstall`: Set to `false` (default) on existing production servers so established players logging in for the first time after plugin installation do not receive newbie protection. Set to `true` if you recently wiped your server and want all players to receive protection.
+- `firstJoinDetection`: Set to `BUKKIT` (default) to check vanilla player data and first login timestamps, or `DATABASE` to check whether an osNewbie record exists in your database.
+
 ## What to include in a bug report
 
 - osNewbie version

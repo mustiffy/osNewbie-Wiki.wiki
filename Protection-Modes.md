@@ -24,7 +24,7 @@ generalSettings:
   activeProtectionSaveInterval: "5m"
 ```
 
-New players receive `protectionDuration` on first join. The give command uses a duration in this mode:
+New players receive `protectionDuration` on first join (controlled by `firstJoinDetection` and `protectExistingPlayersOnFirstInstall` in `config.yml`). The give command uses a duration in this mode:
 
 ```text
 /osnewbie give <playerName> <duration>

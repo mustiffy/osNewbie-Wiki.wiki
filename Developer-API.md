@@ -8,7 +8,7 @@ osNewbie is not open source, so there is no public repository to pull the API fr
 shipped inside the plugin jar itself, so you point your build at the jar you already downloaded.
 
 1. Download the osNewbie jar.
-2. Put it somewhere in your project, for example `libs/osNewbie-1.9.3.jar`.
+2. Put it somewhere in your project, for example `libs/osNewbie-1.9.6.jar`.
 3. Reference that path from your build file.
 
 ### Maven
@@ -16,7 +16,7 @@ shipped inside the plugin jar itself, so you point your build at the jar you alr
 Install the jar into your local repository once:
 
 ```bash
-mvn install:install-file -Dfile=libs/osNewbie-1.9.3.jar -DgroupId=dev.originstudios -DartifactId=osNewbie -Dversion=1.9.3 -Dpackaging=jar
+mvn install:install-file -Dfile=libs/osNewbie-1.9.6.jar -DgroupId=dev.originstudios -DartifactId=osNewbie -Dversion=1.9.6 -Dpackaging=jar
 ```
 
 Then declare it like any other dependency:
@@ -25,7 +25,7 @@ Then declare it like any other dependency:
 <dependency>
     <groupId>dev.originstudios</groupId>
     <artifactId>osNewbie</artifactId>
-    <version>1.9.3</version>
+    <version>1.9.6</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -36,7 +36,7 @@ Repeat the install step whenever you move to a new osNewbie version.
 
 ```groovy
 dependencies {
-    compileOnly files("libs/osNewbie-1.9.3.jar")
+    compileOnly files("libs/osNewbie-1.9.6.jar")
 }
 ```
 

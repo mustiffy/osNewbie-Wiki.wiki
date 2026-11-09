@@ -9,6 +9,8 @@ source for exact defaults.
 | --- | --- |
 | `updateChecker` | Enables update checks. |
 | `pluginLanguage` | Selects the language file, such as `en` or `tr`. |
+| `generalSettings.firstJoinDetection` | First join detection strategy: `BUKKIT` (recommended) or `DATABASE`. |
+| `generalSettings.protectExistingPlayersOnFirstInstall` | Whether veteran players connecting for the first time after plugin install receive protection (`false` recommended for existing servers). |
 | `generalSettings.protectionType` | `TIME_BASED` ends by duration. `BLOCK_BASED` ends by block progress. |
 | `generalSettings.protectionDuration` | Protection given to new players on first join. |
 | `generalSettings.defaultProtectionDuration` | Duration used by the give command when none is supplied. |
@@ -21,7 +23,7 @@ source for exact defaults.
 | `blockSystemSettings` | Block limit value and progress warnings. |
 | `restrictionSettings` | World and region restriction entries. |
 | `Systems` | Master switch and per-system toggles. |
-| `configVersion` | File version, used by the config updater. |
+| `configVersion` | File version integer (currently `2`), used by the automated config updater. |
 
 Durations accept values such as `30s`, `5m`, `1h`, `1d`, and combinations like `1m 15s`.
 
@@ -29,6 +31,16 @@ Durations accept values such as `30s`, `5m`, `1h`, `1d`, and combinations like `
 
 ```yaml
 generalSettings:
+  # First join detection mode: BUKKIT or DATABASE
+  # BUKKIT: Checks Bukkit's vanilla player data (firstPlayed timestamp and hasPlayedBefore). Recommended for most servers.
+  # DATABASE: Checks whether an osNewbie profile exists in the database. Useful for networks or seasonal setups.
+  firstJoinDetection: BUKKIT
+
+  # Protect existing players on first plugin install
+  # false (Recommended for established servers): Existing players who log in for the first time after installing osNewbie will NOT receive protection.
+  # true: All players without previous osNewbie records will receive protection on join (ideal for brand new servers or fresh wipes).
+  protectExistingPlayersOnFirstInstall: false
+
   protectionType: TIME_BASED
   defaultProtectionDuration: "1h"
   protectionDuration: "30m"

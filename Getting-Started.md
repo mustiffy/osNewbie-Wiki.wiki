@@ -54,6 +54,7 @@ See [Configuration Reference](Configuration-Reference) for what each file contro
 - Check that the server runs Java 21 or newer.
 - Check that `plugins/osNewbie/config.yml` was generated.
 - Choose a storage backend in `database.yml`.
+- If installing on an existing production server with active players, verify `generalSettings.protectExistingPlayersOnFirstInstall` is `false` (default) so established players are not granted newbie protection.
 - Set `generalSettings.protectionType` to `TIME_BASED` or `BLOCK_BASED`.
 - Turn on the systems you want under `Systems` in `config.yml`. They are all off by default.
 - If using region restrictions, install WorldGuard before enabling `REGION` entries.
